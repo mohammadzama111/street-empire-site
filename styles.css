@@ -132,6 +132,19 @@ a{color:inherit;text-decoration:none}
 .foot-ig{margin-left:auto}
 .foot a:hover{color:#fff}
 
+/* ───────── gameplay shots ───────── */
+#screen-intro{overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.fold{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100dvh}
+.shots{
+  position:relative;z-index:2;background:var(--bg);
+  padding:26px var(--pad) 30px;border-top:1px solid var(--line);
+}
+.shots h2{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.shots-line{margin:0 0 16px;font-size:13px;line-height:1.5;color:var(--ink-dim);max-width:46ch}
+.shots-grid{display:grid;gap:10px}
+.shots-grid img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0d1015}
+@media(min-width:620px){.shots-grid{grid-template-columns:1fr 1fr;gap:14px}}
+
 /* ───────── loading ───────── */
 #screen-loading{align-items:center;justify-content:center;background:radial-gradient(90% 60% at 50% 0%,#151a22 0%,#08090c 70%)}
 .load-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--pad);width:min(420px,100%)}
@@ -240,6 +253,7 @@ kbd{
 /* ───────── wide screens: keep a comfortable reading column ───────── */
 @media (min-width:720px) and (orientation:portrait), (min-width:900px) and (orientation:landscape){
   .hero,.topbar,.foot{max-width:640px;margin-left:auto;margin-right:auto;width:100%}
+  .shots{max-width:640px;margin-left:auto;margin-right:auto;width:100%}
   .hero{padding-bottom:calc(var(--safe-b) + 18px)}
   .wordmark{font-size:clamp(56px,9vw,86px)}
   .cta{max-width:440px}
