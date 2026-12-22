@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Street Empire — Play the open world city game in your browser</title>
+<meta name="description" content="Street Empire is a 3D open world city game made in India. Drive cars and bikes, explore the city and take it over. Play free in your browser, no install.">
+<meta name="theme-color" content="#08090c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Street Empire — Open World City">
+<meta property="og:description" content="A 3D open world city game made in India. Play free in your browser.">
+<meta property="og:image" content="/assets/keyart.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/keyart.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ─────────── INTRO ─────────── -->
+  <section id="screen-intro" class="screen is-active" aria-label="Street Empire">
+    <div class="art" aria-hidden="true">
+      <img src="/assets/keyart.jpg" alt="" fetchpriority="high" decoding="async">
+      <div class="art-scrim"></div>
+      <div class="art-grain"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <img src="/assets/icon-192.png" alt="" width="28" height="28">
+        <span>Street&nbsp;Empire</span>
+      </div>
+      <button class="icon-btn" id="btn-settings-top" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Zm8.4-2.6.1-1.9-2.1-.6a6.9 6.9 0 0 0-.8-1.8l1-1.9-1.4-1.4-1.9 1a6.9 6.9 0 0 0-1.8-.8L12.9 2h-1.9l-.6 2.1a6.9 6.9 0 0 0-1.8.8l-1.9-1L5.3 5.3l1 1.9a6.9 6.9 0 0 0-.8 1.8L3.4 9.6v1.9l2.1.6c.2.6.4 1.2.8 1.8l-1 1.9 1.4 1.4 1.9-1c.6.3 1.2.6 1.8.8l.6 2.1h1.9l.6-2.1c.6-.2 1.2-.4 1.8-.8l1.9 1 1.4-1.4-1-1.9c.3-.6.6-1.2.8-1.8l2.1-.6Z"/></svg>
+      </button>
+    </header>
+
+    <main class="hero">
+      <p class="eyebrow"><span class="dot"></span> Open world city · Made in India</p>
+      <h1 class="wordmark">Street<br><em>Empire</em></h1>
+      <p class="tagline">Drive the city. Take the jobs. Own the streets.</p>
+
+      <div class="cta">
+        <button id="btn-play" class="btn btn-primary">
+          <span class="btn-label">Play now</span>
+          <span class="btn-sub">free · runs in your browser</span>
+        </button>
+        <div class="cta-row">
+          <button id="btn-how" class="btn btn-ghost">How to play</button>
+          <button id="btn-settings" class="btn btn-ghost">Settings</button>
+        </div>
+      </div>
+
+      <p class="meta" id="intro-meta">Web edition · nothing to install</p>
+    </main>
+
+    <footer class="foot">
+      <a href="https://zamacity.itch.io/street-empire" target="_blank" rel="noopener">Android APK <span aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/streetempiregame" target="_blank" rel="noopener">@streetempiregame <span aria-hidden="true">↗</span></a>
+    </footer>
+  </section>
+
+  <!-- ─────────── LOADING ─────────── -->
+  <section id="screen-loading" class="screen" aria-live="polite">
+    <div class="load-wrap">
+      <img class="load-mark" src="/assets/icon-192.png" alt="" width="64" height="64">
+      <h2 class="load-title">Street Empire</h2>
+      <p class="load-step" id="load-step">Starting engine…</p>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="load-bar-wrap">
+        <i id="load-bar"></i>
+      </div>
+      <p class="load-pct"><span id="load-pct">0</span>% · <span id="load-kb">0</span> KB</p>
+      <button class="btn btn-ghost small" id="btn-cancel-load">Cancel</button>
+    </div>
+  </section>
+
+  <!-- ─────────── GAME ─────────── -->
+  <section id="screen-play" class="screen" aria-label="Street Empire game">
+    <div id="frame-holder"></div>
+    <button id="btn-menu" class="fab" aria-label="Game menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </section>
+
+  <!-- ─────────── SHEETS ─────────── -->
+  <div class="sheet-wrap" id="sheet-wrap" hidden>
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+
+    <!-- settings -->
+    <section class="sheet" id="sheet-settings" hidden aria-label="Settings">
+      <div class="sheet-head">
+        <h3>Settings</h3>
+        <button class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+
+      <div class="row">
+        <div class="row-text"><b>Graphics</b><small id="q-hint">Balanced for your phone</small></div>
+        <div class="seg" id="seg-quality" role="group" aria-label="Graphics quality">
+          <button data-q="auto">Auto</button>
+          <button data-q="high">High</button>
+          <button data-q="low">Smooth</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-text"><b>Show FPS</b><small>Frame rate and position on screen</small></div>
+        <label class="switch"><input type="checkbox" id="opt-fps"><span></span></label>
+      </div>
+
+      <div class="row">
+        <div class="row-text"><b>Fullscreen</b><small>Hide the browser bars</small></div>
+        <label class="switch"><input type="checkbox" id="opt-full"><span></span></label>
+      </div>
+
+      <div class="row">
+        <div class="row-text"><b>Controls</b><small>Touch and keyboard</small></div>
+        <button class="btn btn-ghost small" id="btn-controls">View</button>
+      </div>
+
+      <div class="row">
+        <div class="row-text"><b>Install app</b><small>Add Street Empire to your home screen</small></div>
+        <button class="btn btn-ghost small" id="btn-install" disabled>Install</button>
+      </div>
+
+      <div class="row">
+        <div class="row-text"><b>Restart game</b><small>Reload the city from the start</small></div>
+        <button class="btn btn-ghost small" id="btn-restart">Restart</button>
+      </div>
+
+      <p class="sheet-foot" id="settings-version">Street Empire · web edition</p>
+    </section>
+
+    <!-- how to play -->
+    <section class="sheet" id="sheet-how" hidden aria-label="How to play">
+      <div class="sheet-head">
+        <h3>How to play</h3>
+        <button class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="keys">
+        <div class="keyrow"><span class="k">Touch</span><p>Left thumb stick walks. Drag anywhere else to look around. Tap <b>CAR</b> near a car to get in or out. <b>JUMP</b> to hop, <b>RUN</b> to sprint, <b>BRAKE</b> to stop a car.</p></div>
+        <div class="keyrow"><span class="k">Drive</span><p>Push the stick up to accelerate, down to reverse, left and right to steer. A car pulls up to speed slowly, like a real one.</p></div>
+        <div class="keyrow"><span class="k">Keyboard</span><p><kbd>W A S D</kbd> or arrows to move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · <kbd>E</kbd> enter or leave a car · drag to look · scroll to zoom.</p></div>
+        <div class="keyrow"><span class="k">Tip</span><p>Landscape gives you the full view. On a phone, turn it sideways before you press play.</p></div>
+      </div>
+    </section>
+
+    <!-- in-game menu -->
+    <section class="sheet" id="sheet-menu" hidden aria-label="Game menu">
+      <div class="sheet-head">
+        <h3>Paused</h3>
+        <button class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+      <button class="menu-item" id="btn-resume">Resume <span>Back to the city</span></button>
+      <button class="menu-item" id="btn-menu-settings">Settings <span>Graphics, FPS, controls</span></button>
+      <button class="menu-item" id="btn-menu-restart">Restart <span>Reload the city</span></button>
+      <button class="menu-item danger" id="btn-exit">Exit to menu <span>Close the game</span></button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+<script src="/app.js" defer></script>
+</body>
+</html>
