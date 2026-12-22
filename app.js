@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var GAME_VERSION = '0.2.17';
+  var GAME_BUILD = 'Phase 1';
   var GAME_FILES = [
     '/game/js/three.module.min.js',
     '/game/js/main.js',
@@ -283,7 +283,7 @@
       $('opt-full').disabled = true;
       $('opt-full').closest('.row').style.opacity = '.45';
     }
-    $('settings-version').textContent = 'Street Empire · web edition ' + GAME_VERSION;
+    $('settings-version').textContent = 'Street Empire · web edition · ' + GAME_BUILD;
   }
 
   $('btn-play').addEventListener('click', function () {
@@ -381,7 +381,7 @@
   }
 
   /* meta line reflects the real build */
-  $('intro-meta').textContent = 'Web edition ' + GAME_VERSION + ' · nothing to install';
+  $('intro-meta').textContent = 'Web edition · ' + GAME_BUILD + ' · nothing to install';
 
   if (document.readyState !== 'loading') idlePrefetch();
   else document.addEventListener('DOMContentLoaded', idlePrefetch);
