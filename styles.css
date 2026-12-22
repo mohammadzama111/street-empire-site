@@ -237,7 +237,7 @@ kbd{
   .hero{padding-bottom:calc(var(--safe-b) + 18px)}
   .wordmark{font-size:clamp(56px,9vw,86px)}
   .cta{max-width:440px}
-  .art>img{object-position:50% 22%}
+  .art>img{object-position:50% 4%}
   .foot{border-top:0}
   .sheet{left:50%;transform:translateX(-50%);max-width:560px;border-radius:22px;bottom:24px;border:1px solid var(--line-2)}
   @keyframes rise{from{transform:translate(-50%,18px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
