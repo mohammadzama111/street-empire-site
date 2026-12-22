@@ -8,5 +8,3 @@ The playable web home of Street Empire (Open World City).
 - `vercel.json` — long-lived caching for `game/` and `assets/`.
 
 Deploys are static. No build step.
-
-Live at https://street-empire-game.vercel.app
