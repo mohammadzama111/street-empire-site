@@ -15,7 +15,7 @@
 <meta property="og:description" content="A 3D open world city game made in India. Play free in your browser.">
 <meta property="og:image" content="/assets/keyart.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/hero.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="/assets/keyart.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
   <!-- ─────────── INTRO ─────────── -->
   <section id="screen-intro" class="screen is-active" aria-label="Street Empire">
     <div class="art" aria-hidden="true">
-      <img src="/assets/hero.jpg" alt="" fetchpriority="high" decoding="async">
+      <img src="/assets/keyart.jpg" alt="" fetchpriority="high" decoding="async">
       <div class="art-scrim"></div>
       <div class="art-grain"></div>
     </div>
@@ -45,22 +45,23 @@
       <p class="tagline">Drive the city. Take the jobs. Own the streets.</p>
 
       <div class="cta">
-        <button id="btn-play" class="btn btn-primary">
-          <span class="btn-label">Play now</span>
-          <span class="btn-sub">free · runs in your browser</span>
-        </button>
+        <a id="btn-apk" class="btn btn-primary" href="https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/street-empire-builds/street-empire-0.2.17-armv7.apk" rel="noopener">
+          <span class="btn-label">Download the full game</span>
+          <span class="btn-sub" id="apk-sub">Android APK</span>
+        </a>
         <div class="cta-row">
+          <button id="btn-play" class="btn btn-ghost">Play light preview</button>
           <button id="btn-how" class="btn btn-ghost">How to play</button>
-          <button id="btn-settings" class="btn btn-ghost">Settings</button>
         </div>
+        <p class="preview-note">The browser preview is the city, walking and cars only. The realistic characters and vehicles he built are in the Android game.</p>
       </div>
 
-      <p class="meta" id="intro-meta">Web edition · nothing to install</p>
+      <p class="meta" id="intro-meta">Free to play · made in India</p>
       <p class="whatsnew" id="whatsnew" hidden></p>
     </main>
 
     <footer class="foot">
-      <a href="https://zamacity.itch.io/street-empire" target="_blank" rel="noopener">Android APK <span aria-hidden="true">↗</span></a>
+      <a href="https://zamacity.itch.io/street-empire" target="_blank" rel="noopener">All builds <span aria-hidden="true">↗</span></a>
       <a href="https://www.instagram.com/streetempiregame" target="_blank" rel="noopener">@streetempiregame <span aria-hidden="true">↗</span></a>
     </footer>
   </section>
@@ -141,6 +142,7 @@
         <h3>How to play</h3>
         <button class="icon-btn" data-close aria-label="Close">✕</button>
       </div>
+      <p class="keys-lead">Controls for the browser preview. The Android game has its own on-screen buttons and settings.</p>
       <div class="keys">
         <div class="keyrow"><span class="k">Touch</span><p>Left thumb stick walks. Drag anywhere else to look around. Tap <b>CAR</b> near a car to get in or out. <b>JUMP</b> to hop, <b>RUN</b> to sprint, <b>BRAKE</b> to stop a car.</p></div>
         <div class="keyrow"><span class="k">Drive</span><p>Push the stick up to accelerate, down to reverse, left and right to steer. A car pulls up to speed slowly, like a real one.</p></div>

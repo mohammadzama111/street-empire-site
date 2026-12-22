@@ -97,7 +97,7 @@
     var step = $('load-step');
     show('screen-loading');
     setBar(0);
-    step.textContent = 'Downloading the city…';
+    step.textContent = 'Loading the preview…';
 
     function setBar(p) {
       var v = Math.max(0, Math.min(100, Math.round(p)));
@@ -286,6 +286,13 @@
     $('settings-version').textContent = 'Street Empire · web edition' + (buildLabel ? ' · ' + buildLabel : '');
   }
 
+  var apk = $('btn-apk');
+  if (apk) {
+    var m = apk.getAttribute('href').match(/street-empire-([0-9.]+)-/);
+    var ver = m ? 'v' + m[1] + ' · ' : '';
+    $('apk-sub').textContent = 'Android APK · ' + ver + '152 MB';
+  }
+
   $('btn-play').addEventListener('click', function () {
     if (isTouch() && window.innerHeight > window.innerWidth) toast('Turn your phone sideways for the full view', 2600);
     startGame();
@@ -295,7 +302,8 @@
     show('screen-intro');
   });
   $('btn-how').addEventListener('click', function () { openSheet('sheet-how'); });
-  $('btn-settings').addEventListener('click', function () { syncSettingsUi(); openSheet('sheet-settings'); });
+  var btnSettings = $('btn-settings');
+  if (btnSettings) btnSettings.addEventListener('click', function () { syncSettingsUi(); openSheet('sheet-settings'); });
   $('btn-settings-top').addEventListener('click', function () { syncSettingsUi(); openSheet('sheet-settings'); });
   $('btn-controls').addEventListener('click', function () { openSheet('sheet-how'); });
   $('sheet-backdrop').addEventListener('click', closeSheets);
