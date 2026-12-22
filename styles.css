@@ -123,11 +123,13 @@ a{color:inherit;text-decoration:none}
 .meta{margin:12px 0 0;font-size:11.5px;letter-spacing:.05em;color:var(--ink-faint);text-transform:uppercase;font-weight:600}
 
 .foot{
-  position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;
+  position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;
   padding:14px var(--pad) calc(var(--safe-b) + 14px);
   font-size:12px;color:var(--ink-dim);border-top:1px solid rgba(255,255,255,.06);
 }
 .foot a{display:inline-flex;gap:5px;align-items:center;padding:4px 0;transition:color .18s}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.foot-ig{margin-left:auto}
 .foot a:hover{color:#fff}
 
 /* ───────── loading ───────── */
@@ -249,3 +251,23 @@ kbd{
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ───────── text pages: help, privacy, terms, 404 ───────── */
+.doc-page{overflow:auto;background:radial-gradient(120% 60% at 50% 0%,#12161d 0%,#08090c 60%)}
+.doc{max-width:660px;margin:0 auto;padding:calc(var(--safe-t) + 28px) var(--pad) calc(var(--safe-b) + 48px);font-size:15px;line-height:1.62;color:#cfcdc8}
+.doc-center{text-align:center;display:flex;flex-direction:column;align-items:center;min-height:100dvh;justify-content:center}
+.doc-icon{border-radius:16px;margin-bottom:18px}
+.doc-back{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:18px}
+.doc-back:hover{color:#fff}
+.doc h1{margin:0 0 10px;font-size:clamp(30px,8vw,40px);line-height:1.05;letter-spacing:-.02em;color:#fff}
+.doc-lede{margin:0 0 22px;font-size:16px;color:#d7d5d1}
+.doc h2{margin:26px 0 6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.doc p{margin:0 0 10px}
+.doc ul{margin:0 0 10px;padding-left:20px}
+.doc li{margin:0 0 6px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+.doc a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.doc a:hover{text-decoration-color:#fff}
+.doc-stamp{margin-top:26px;font-size:12px;color:var(--ink-faint)}
+.doc-foot{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
+.doc-btn{display:inline-flex;max-width:320px;margin:8px auto 0}

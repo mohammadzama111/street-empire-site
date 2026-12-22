@@ -373,6 +373,19 @@
     deferredInstall = e;
     $('btn-install').disabled = false;
   });
+  var btnShare = $('btn-share');
+  if (btnShare) btnShare.addEventListener('click', function () {
+    var url = location.origin + '/';
+    var data = { title: 'Street Empire', text: 'Open world city game, free. Android download and a browser preview.', url: url };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { toast('Link copied'); }, function () { toast('Copy failed'); });
+    } else {
+      toast(url);
+    }
+  });
+
   $('btn-install').addEventListener('click', function () {
     if (!deferredInstall) { toast('Use your browser menu → Add to home screen'); return; }
     deferredInstall.prompt();
