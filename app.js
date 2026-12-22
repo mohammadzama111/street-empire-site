@@ -11,6 +11,7 @@
   var TOTAL_BYTES = 718299; // three 670681 + main 40783 + sky 6835
 
   var $ = function (id) { return document.getElementById(id); };
+  function isTouch() { return (window.matchMedia && matchMedia('(pointer:coarse)').matches) || 'ontouchstart' in window; }
   var settings = loadSettings();
   var frame = null;
   var ready = false;
