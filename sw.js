@@ -1,5 +1,5 @@
 /* Street Empire — offline shell. Bump CACHE when the site changes. */
-var CACHE = 'street-empire-v1';
+var CACHE = 'street-empire-v2';
 var SHELL = [
   '/', '/index.html', '/styles.css', '/app.js',
   '/assets/keyart.jpg', '/assets/icon-192.png',
@@ -17,20 +17,26 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  var url = new URL(req.url).pathname;
-  if (req.mode === 'navigate' || url === '/' || url === '/index.html') {
-    e.respondWith(fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return res;
-    }).catch(function () { return caches.match(req).then(function (m) { return m || caches.match('/index.html'); }); }));
+  var path = new URL(req.url).pathname;
+  var immutable = path.indexOf('/game/') === 0 || path.indexOf('/assets/') === 0;
+
+  if (immutable) {
+    e.respondWith(caches.match(req).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
+        return res;
+      });
+    }));
     return;
   }
-  e.respondWith(caches.match(req).then(function (hit) {
-    if (hit) return hit;
-    return fetch(req).then(function (res) {
-      if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
-      return res;
-    });
+
+  // shell: network first so a deploy is picked up, cache as the offline fallback
+  e.respondWith(fetch(req).then(function (res) {
+    var copy = res.clone();
+    caches.open(CACHE).then(function (c) { c.put(req, copy); });
+    return res;
+  }).catch(function () {
+    return caches.match(req).then(function (m) { return m || (req.mode === 'navigate' ? caches.match('/index.html') : undefined); });
   }));
 });
