@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var GAME_BUILD = 'Phase 1';
+  var buildLabel = '';
   var GAME_FILES = [
     '/game/js/three.module.min.js',
     '/game/js/main.js',
@@ -283,7 +283,7 @@
       $('opt-full').disabled = true;
       $('opt-full').closest('.row').style.opacity = '.45';
     }
-    $('settings-version').textContent = 'Street Empire · web edition · ' + GAME_BUILD;
+    $('settings-version').textContent = 'Street Empire · web edition' + (buildLabel ? ' · ' + buildLabel : '');
   }
 
   $('btn-play').addEventListener('click', function () {
@@ -372,6 +372,37 @@
     this.disabled = true;
   });
 
+  /* build identity, read from the game files themselves so it cannot drift */
+  function loadBuildInfo() {
+    fetch('/game/js/main.js', { cache: 'force-cache' }).then(function (r) {
+      var lastMod = r.headers.get('last-modified');
+      return r.text().then(function (text) {
+        var m = text.match(/Street Empire\s*·\s*([^·`\n]+?)\s*·/);
+        var label = m ? m[1].trim() : '';
+        var h = 0;
+        for (var i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) >>> 0;
+        var build = h.toString(36).toUpperCase().slice(0, 5);
+        var dateStr = '';
+        if (lastMod) {
+          var d = new Date(lastMod);
+          if (!isNaN(d)) dateStr = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        }
+        buildLabel = label;
+        var bits = [];
+        if (label) bits.push(label);
+        if (dateStr) bits.push('updated ' + dateStr);
+        if (!bits.length) return;
+        var el = $('whatsnew');
+        el.textContent = '';
+        var dot = document.createElement('span'); dot.className = 'wn-dot';
+        el.appendChild(dot);
+        el.appendChild(document.createTextNode("What's new · " + bits.join(' · ') + ' · build ' + build));
+        el.hidden = false;
+        syncSettingsUi();
+      });
+    }).catch(function () {});
+  }
+
   /* prefetch quietly when the network can take it */
   function idlePrefetch() {
     if (isSlow()) return;
@@ -381,7 +412,9 @@
   }
 
   /* meta line reflects the real build */
-  $('intro-meta').textContent = 'Web edition · ' + GAME_BUILD + ' · nothing to install';
+  $('intro-meta').textContent = 'Web edition · nothing to install';
+
+  loadBuildInfo();
 
   if (document.readyState !== 'loading') idlePrefetch();
   else document.addEventListener('DOMContentLoaded', idlePrefetch);
