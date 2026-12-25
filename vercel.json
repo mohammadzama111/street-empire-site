@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://zamacity.vercel.app/street-empire.html",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/game/(.*)",
